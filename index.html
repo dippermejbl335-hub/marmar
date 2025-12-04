@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Qarzhy Bilim - Толық Бизнес-Жоспар</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ТҮСТЕР ПАЛИТРАСЫ (Қазбиогаз стиліне жақын, жасыл және көк акценттер) */
+        :root {
+            --primary: #28a745; /* Жасыл акцент */
+            --secondary: #007bff; /* Көк акцент */
+            --background: #f8f9fa;
+            --text: #212529;
+            --card: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --gradient-hero: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* НЕГІЗГІ ҚҰРЫЛЫМ */
+        .section { padding: 60px 40px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 36px; font-weight: 800; color: var(--primary); margin-bottom: 50px; }
+        .section-title::after { content: ""; display: block; width: 80px; height: 4px; background: var(--primary); margin: 10px auto 0; border-radius: 2px; }
+
+        /* HERO */
+        .hero { padding: 100px 40px; text-align: center; background: var(--gradient-hero); color: var(--card); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+        .hero h1 { font-size: 48px; font-weight: 900; margin-bottom: 10px; }
+        .hero p { font-size: 20px; max-width: 900px; margin: 20px auto 40px; line-height: 1.8; opacity: 0.95; }
+        .hero-tagline { font-size: 22px; font-weight: 600; color: #ffe400; }
+
+        /* CARDS */
+        .cards-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .card { background: var(--card); padding: 30px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); transition: transform 0.3s; border-top: 5px solid var(--primary); }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); }
+        .card h3 { font-size: 22px; color: var(--secondary); margin-top: 15px; margin-bottom: 15px; font-weight: 700; }
+        .card-icon { font-size: 35px; color: var(--primary); }
+
+        /* МӘСЕЛЕ/ШЕШІМ БЛОКТАРЫ (Қазбиогаз стиліндегі үлкен блоктар) */
+        .problem-block, .solution-block { background: var(--card); padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px var(--shadow); margin-bottom: 30px; }
+        .problem-block h3, .solution-block h3 { color: var(--secondary); font-size: 24px; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+        .problem-block li, .solution-block li { margin-bottom: 10px; }
+        .problem-block i { color: #dc3545; margin-right: 10px; }
+        .solution-block i { color: var(--primary); margin-right: 10px; }
+
+        /* ЖҰМЫС ПРИНЦИПІ (Flowchart) */
+        .flow-step { display: flex; align-items: center; margin-bottom: 20px; font-size: 18px; background: var(--card); padding: 15px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .flow-step i { font-size: 24px; color: var(--secondary); margin-right: 15px; min-width: 30px; }
+        .flow-arrow { text-align: center; margin: 10px 0; font-size: 30px; color: #ffc107; animation: bounce-v 1.5s infinite; }
+        @keyframes bounce-v { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+
+        /* SWOT/PESTLE/ТАБЫС КЕСТЕСІ */
+        .analysis-container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .analysis-box { background: var(--card); padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px var(--shadow); }
+        .analysis-box h4 { font-size: 20px; color: var(--secondary); margin-top: 0; border-bottom: 2px solid var(--primary); padding-bottom: 10px; }
+        .swot-list li, .pestle-list li { list-style: none; margin-bottom: 10px; padding-left: 15px; position: relative; }
+        .swot-list li::before { content: '•'; position: absolute; left: 0; color: var(--primary); font-weight: bold; }
+        .swot-list .strength::before { color: #28a745; content: '▲'; }
+        .swot-list .weakness::before { color: #dc3545; content: '▼'; }
+        .swot-list .opportunity::before { color: #ffc107; content: '★'; }
+        .swot-list .threat::before { color: #007bff; content: '⚡'; }
+
+        /* Қаржылық Кесте (Financial Table) */
+        .financial-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .financial-table th, .financial-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .financial-table th { background-color: var(--secondary); color: white; font-weight: 700; background: var(--primary); }
+        .financial-table tr:nth-child(even) { background-color: #f2f2f2; }
+
+        /* FOOTER */
+        footer { text-align: center; padding: 30px; background: var(--text); color: var(--background); font-size: 14px; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Qarzhy Bilim</div>
+</header>
+
+<section class="hero">
+    <div class="hero-tagline">
+        Қаржылық сауаттылық • Ақша басқару • Инновациялық оқыту
+    </div>
+    <h1>Qarzhy Bilim: Білім Беру Экожүйесі</h1>
+    <p>
+        Qarzhy Bilim — Қазақстан азаматтарының қаржылық сауаттылығын арттыруға бағытталған инновациялық білім беру экожүйесі. Платформа халықтың негізгі проблемаларын шешеді: бюджет жүргізбеу, артық кредиттер, алаяқтыққа алданып қалу, жинақтың болмауы.
+    </p>
+</section>
+
+<section class="section">
+    <h2 class="section-title">🛑 Өзекті Мәселелер</h2>
+    <div class="cards-container">
+        <div class="problem-block">
+            <h3>1. Қаржылық сауатсыздық және жоспарлаудың болмауы</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><i class="fas fa-hand-point-right"></i> 52% Қазақстан халқы бюджет жүргізбейді.</li>
+                <li><i class="fas fa-hand-point-right"></i> 70% жастар инвестиция туралы базалық түсінікке ие емес.</li>
+            </ul>
+        </div>
+        <div class="problem-block">
+            <h3>2. Қарыз жүктемесі және алаяқтық қаупі</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><i class="fas fa-hand-point-right"></i> Әрбір үшінші адам несие төлейді (жиі "біреуін екіншісімен жабу" стратегиясы).</li>
+                <li><i class="fas fa-hand-point-right"></i> Фишинг, жалған крипто-жобалар — негізгі себебі терминдерді түсінбеу.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background-color: white;">
+    <h2 class="section-title" style="color: var(--secondary); border-bottom: 2px solid var(--secondary);">✅ Біздің Кешенді Шешім</h2>
+    <div class="cards-container">
+        <div class="solution-block" style="border-top: 5px solid var(--secondary);">
+            <i class="fas fa-graduation-cap card-icon" style="color: var(--secondary);"></i>
+            <h3>Интерактивті Білім беру</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><i class="fas fa-check-circle"></i> **Онлайн курстар:** Жеке қаржы негіздері, Инвестициялар 0-ден, Киберқауіпсіздік.</li>
+                <li><i class="fas fa-check-circle"></i> **60+ техника:** 50/30/20, Snowball & Avalanche, DCA.</li>
+            </ul>
+        </div>
+        <div class="solution-block" style="border-top: 5px solid #ffc107;">
+            <i class="fas fa-gamepad card-icon" style="color: #ffc107;"></i>
+            <h3>Симуляциялық Оқыту</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><i class="fas fa-check-circle"></i> **Симуляторлар:** «Айлықты басқару», «Отбасылық бюджет», «Инвестициялық портфель құру».</li>
+                <li><i class="fas fa-check-circle"></i> **Жаңа технологиялар:** AR/VR қаржылық тренажер (3-кезең).</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">➡️ Жұмыс Принципі (Дағды Қалыптастыру)</h2>
+    <div style="max-width: 700px; margin: 0 auto;">
+        
+        <div class="flow-step">
+            <i class="fas fa-vials"></i> Пайдаланушы **бастапқы тесттен** өтеді → қаржылық деңгей анықталады.
+        </div>
+        <div class="flow-arrow"><i class="fas fa-long-arrow-alt-down"></i></div>
+
+        <div class="flow-step">
+            <i class="fas fa-route"></i> **Жеке оқу жолы** құрылады → курс + симулятор + практика.
+        </div>
+        <div class="flow-arrow"><i class="fas fa-long-arrow-alt-down"></i></div>
+
+        <div class="flow-step">
+            <i class="fas fa-brain"></i> **Интерактивті сабақтар** арқылы дағды қалыптасады → нақты шешім қабылдауды үйренеді.
+        </div>
+        <div class="flow-arrow"><i class="fas fa-long-arrow-alt-down"></i></div>
+
+        <div class="flow-step" style="border-left: 5px solid #dc3545;">
+            <i class="fas fa-lock" style="color: #dc3545;"></i> Алаяқтықтан қорғану дағдылары бекітіледі → **қаржылық қауіпсіздік артады.**
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background-color: white;">
+    <h2 class="section-title" style="color: var(--secondary);">🔬 Нарықтық және Бәсекелестер Талдауы</h2>
+    <div class="analysis-container">
+        
+        <div class="analysis-box">
+            <h4><i class="fas fa-chart-area"></i> SWOT-Анализ</h4>
+            <ul class="swot-list">
+                <li class="strength">**Күшті жақтары:** 100% қазақша контент, интерактивті симуляторлар.</li>
+                <li class="weakness">**Әлсіз жақтары:** Танымалдығы төмен, корпоративтік сегментке кіру шектеулі.</li>
+                <li class="opportunity">**Мүмкіндіктер:** Нарық өсуі, мектеп және корпоративтік интеграция.</li>
+                <li class="threat">**Қауіптер:** Жаңа халықаралық платформалар, жалған қаржы кеңестері.</li>
+            </ul>
+        </div>
+        
+        <div class="analysis-box">
+            <h4><i class="fas fa-globe"></i> PESTLE-Анализ (Қысқаша)</h4>
+            <ul class="swot-list">
+                <li class="threat">**Political:** Мемлекеттік бағдарламалар қолдау көрсетеді.</li>
+                <li class="opportunity">**Economic:** Несие нарығы өсуде.</li>
+                <li class="strength">**Social:** Жастар қаржылық білімге қызығушылық танытады.</li>
+                <li class="threat">**Technological:** AR/VR тренажерлар, мобильді қосымша.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">💰 Қаржылық Жоспар (3 Жылдық Болжам)</h2>
+    <div class="analysis-box" style="padding: 20px; border-top: 5px solid var(--secondary);">
+        <h4><i class="fas fa-hand-holding-usd"></i> Негізгі Көрсеткіштер (млн. ₸)</h4>
+        <table class="financial-table">
+            <thead>
+                <tr>
+                    <th>Көрсеткіш</th>
+                    <th>Жыл 1</th>
+                    <th>Жыл 2</th>
+                    <th>Жыл 3</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>**Пайдаланушылар**</td><td>5 000</td><td>15 000</td><td>40 000</td></tr>
+                <tr><td>**Табыс (млн.₸)**</td><td>60</td><td>180</td><td>480</td></tr>
+                <tr><td>Шығын (млн.₸)</td><td>55</td><td>90</td><td>200</td></tr>
+                <tr><td>**Таза пайда (млн.₸)**</td><td>5</td><td>90</td><td>280</td></tr>
+            </tbody>
+        </table>
+        <p style="margin-top: 20px; font-size: 14px; color: #555;">*Бастапқы инвестиция: 55 млн₸. LTV: 18 000₸/пайдаланушы. ROI: 35–45%.</p>
+    </div>
+    
+    <div class="cards-container" style="margin-top: 30px;">
+         <div class="card" style="border-top: 5px solid #007bff;">
+            <h3>Монетизация (Кіріс Көздері)</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><i class="fas fa-check-circle"></i> Premium жазылым (2 500₸/ай)</li>
+                <li><i class="fas fa-check-circle"></i> Корпоративтік тренинг (B2B)</li>
+                <li><i class="fas fa-check-circle"></i> Инвестициялық клуб мүшелігі</li>
+            </ul>
+        </div>
+         <div class="card" style="border-top: 5px solid #ffc107;">
+            <h3>Roadmap (Жол Картасы)</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><i class="fas fa-road"></i> MVP (1-тоқсан): Базалық курстар, 1000 пайдаланушы.</li>
+                <li><i class="fas fa-expand"></i> Scale (2-3 тоқсан): Мобильді қосымша, AR/VR тренажер.</li>
+                <li><i class="fas fa-chart-line"></i> Growth (4-тоқсан+): Мектеп интеграциясы, Халықаралық нарық.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+<section class="section" style="background-color: white;">
+    <h2 class="section-title">✨ Күтілетін Нәтижелер (Әлеуметтік Әсер)</h2>
+    <div class="cards-container">
+        
+        <div class="card" style="border-top: 5px solid #28a745;">
+            <i class="fas fa-user-check card-icon" style="color: #28a745;"></i>
+            <h3>Жеке Деңгейде</h3>
+            <ul class="swot-list">
+                <li class="strength">Бюджет жүргізу дағдылары.</li>
+                <li class="strength">Төтенше қор қалыптастыру.</li>
+                <li class="strength">Қауіпсіз онлайн мінез-құлық.</li>
+            </ul>
+        </div>
+
+        <div class="card" style="border-top: 5px solid #007bff;">
+            <i class="fas fa-handshake card-icon" style="color: #007bff;"></i>
+            <h3>Қоғам Деңгейінде</h3>
+            <ul class="swot-list">
+                <li class="strength">Қарызға тәуелділік азаяды.</li>
+                <li class="strength">Қаржылық алаяқтық құрбандары азаяды.</li>
+                <li class="strength">Инвестициялық мәдениет қалыптасады.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2025 Qarzhy Bilim — Қаржылық білім бәріне қолжетімді. Платформа экономикалық жауапты қоғам құруға бағытталған.
+</footer>
+
+</body>
+</html>
